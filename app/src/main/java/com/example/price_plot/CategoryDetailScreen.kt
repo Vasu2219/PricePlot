@@ -1,5 +1,7 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -30,7 +32,7 @@ import androidx.compose.material3.Text
 
 // ── Colour palette ────────────────────────────────────────────────────────────
 private val CdBlueDark   = Color(0xFF0B4F9E)
-private val CdBlue       = Color(0xFF1565C0)
+private val CdBlue       = DeepBlue
 private val CdBlueLight  = Color(0xFF1E78DD)
 private val CdBg         = Color(0xFFF5F6FA)
 private val CdCard       = Color.White
@@ -85,7 +87,7 @@ private val categoryProducts: Map<String, List<Product>> = mapOf(
         Product("James Clear", "Atomic Habits Paperback", Color(0xFFFFF9C4), "📗", 4.8, "42,100", 399, 799, 349, 50, PriceBadge.BUY_NOW),
         Product("Robert Kiyosaki", "Rich Dad Poor Dad New Cover", Color(0xFFFFECB3), "📙", 4.7, "31,200", 299, 499, 279, 40, PriceBadge.MONITOR),
         Product("Paulo Coelho", "The Alchemist 25th Anniversary", Color(0xFFE8F5E9), "📘", 4.7, "28,900", 199, 399, 179, 50, PriceBadge.BUY_NOW),
-        Product("A.P.J. Abdul Kalam", "Wings of Fire Autobiography", Color(0xFFE3F2FD), "📕", 4.8, "24,500", 249, 399, 229, 38, PriceBadge.MONITOR),
+        Product("A.P.J. Abdul Kalam", "Wings of Fire Autobiography", Color(0xFFFFE9A3), "📕", 4.8, "24,500", 249, 399, 229, 38, PriceBadge.MONITOR),
         Product("Peter Thiel", "Zero to One Notes on Startups", Color(0xFFF3E5F5), "📓", 4.6, "11,300", 449, 699, 399, 36, PriceBadge.BUY_NOW),
         Product("Cal Newport", "Deep Work Rules for Success", Color(0xFFE0F7FA), "📒", 4.7, "9,870", 499, 799, 449, 38, PriceBadge.MONITOR),
         Product("Morgan Housel", "The Psychology of Money", Color(0xFFFBE9E7), "📔", 4.8, "19,200", 349, 599, 319, 42, PriceBadge.BUY_NOW),
@@ -204,12 +206,12 @@ fun CategoryDetailScreen(category: CategoryItem, onBack: () -> Unit, onProductCl
             .fillMaxSize()
             .background(CdBg)
     ) {
-        // ── Blue Header ──────────────────────────────────────────────────────
+        // ── Header ──────────────────────────────────────────────────────
         androidx.compose.foundation.layout.Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(CdBlue)
-                .padding(top = 20.dp, bottom = 16.dp)
+                .priceLensHeader()
+                .padding(top = 14.dp, bottom = 16.dp)
         ) {
             // Navigation row
             Row(
@@ -222,17 +224,17 @@ fun CategoryDetailScreen(category: CategoryItem, onBack: () -> Unit, onProductCl
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.2f))
+                        .background(Color.White.copy(alpha = 0.36f))
                         .clickable { onBack() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.Filled.ArrowBack, contentDescription = "Back",
-                        tint = Color.White, modifier = Modifier.size(20.dp))
+                        tint = DeepBlue, modifier = Modifier.size(20.dp))
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = cleanName,
-                    color = Color.White,
+                    color = DeepBlue,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
@@ -241,22 +243,22 @@ fun CategoryDetailScreen(category: CategoryItem, onBack: () -> Unit, onProductCl
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.2f)),
+                        .background(Color.White.copy(alpha = 0.36f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.Filled.Search, contentDescription = "Search",
-                        tint = Color.White, modifier = Modifier.size(20.dp))
+                        tint = DeepBlue, modifier = Modifier.size(20.dp))
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Box(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.2f)),
+                        .background(Color.White.copy(alpha = 0.36f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.Filled.Tune, contentDescription = "Filter",
-                        tint = Color.White, modifier = Modifier.size(20.dp))
+                        tint = DeepBlue, modifier = Modifier.size(20.dp))
                 }
             }
 
@@ -353,10 +355,10 @@ private fun StatPill(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
-            .background(Color.White.copy(alpha = 0.2f))
+            .background(Color.White.copy(alpha = 0.36f))
             .padding(horizontal = 12.dp, vertical = 6.dp)
     ) {
-        Text(text = text, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = text, color = DeepBlue, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

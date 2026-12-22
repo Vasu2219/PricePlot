@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.Sunset
+import com.example.price_plot.ui.theme.SunshineGradient
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -31,40 +34,25 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.DeepBlueDark
-import com.example.price_plot.ui.theme.DeepBlueLight
-import com.example.price_plot.ui.theme.OrangeAccent
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.platform.LocalContext
-import com.example.price_plot.data.local.SessionManager
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 
 @Composable
-fun SplashScreen(
-    onSplashComplete: () -> Unit,
-    /** Called when an existing session is found — skip onboarding + login */
-    onAutoLogin: () -> Unit = onSplashComplete
-) {
-    val context = LocalContext.current
-
+fun SplashScreen(onSplashComplete: () -> Unit) {
     val currentOnSplashComplete by rememberUpdatedState(onSplashComplete)
-    val currentOnAutoLogin       by rememberUpdatedState(onAutoLogin)
-
     LaunchedEffect(Unit) {
         delay(2000L)
-        val token = SessionManager(context).authToken.first()
-        if (!token.isNullOrBlank()) currentOnAutoLogin() else currentOnSplashComplete()
+        currentOnSplashComplete()
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(DeepBlue)
+            .background(SunshineGradient)
     ) {
         // ── Background decorative circles ─────────────────────────────────────
         // Top-right pair
@@ -74,7 +62,7 @@ fun SplashScreen(
                 .align(Alignment.TopEnd)
                 .padding(top = 0.dp)
                 .clip(CircleShape)
-                .background(DeepBlueLight.copy(alpha = 0.35f))
+                .background(Color.White.copy(alpha = 0.35f))
         )
         Box(
             modifier = Modifier
@@ -82,7 +70,7 @@ fun SplashScreen(
                 .align(Alignment.TopEnd)
                 .padding(top = 30.dp, end = 40.dp)
                 .clip(CircleShape)
-                .background(DeepBlueDark.copy(alpha = 0.45f))
+                .background(Sunset.copy(alpha = 0.45f))
         )
 
         // Bottom-left pair
@@ -91,7 +79,7 @@ fun SplashScreen(
                 .size(280.dp)
                 .align(Alignment.BottomStart)
                 .clip(CircleShape)
-                .background(DeepBlueDark.copy(alpha = 0.40f))
+                .background(Sunset.copy(alpha = 0.40f))
         )
         Box(
             modifier = Modifier
@@ -99,7 +87,7 @@ fun SplashScreen(
                 .align(Alignment.BottomStart)
                 .padding(start = 50.dp, bottom = 40.dp)
                 .clip(CircleShape)
-                .background(DeepBlueLight.copy(alpha = 0.30f))
+                .background(Color.White.copy(alpha = 0.30f))
         )
 
         // ── Centre content ────────────────────────────────────────────────────
@@ -108,7 +96,7 @@ fun SplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // App icon — rounded card with PricePlot logo
+            // App icon — rounded card with PriceLens logo
             Box(
                 modifier = Modifier
                     .size(110.dp)
@@ -118,9 +106,9 @@ fun SplashScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource(R.drawable.ic_launcher_foreground_pp),
-                    contentDescription = "PricePlot logo",
-                    modifier = Modifier.fillMaxSize(),
+                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                    contentDescription = "PriceLens logo",
+                    modifier = Modifier.fillMaxSize().scale(1.35f),
                     contentScale = ContentScale.Fit
                 )
             }
@@ -128,8 +116,8 @@ fun SplashScreen(
             Spacer(modifier = Modifier.height(28.dp))
 
             Text(
-                text = "PricePlot",
-                color = Color.White,
+                text = stringResource(R.string.app_name),
+                color = DeepBlue,
                 fontSize = 38.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.5.sp
@@ -139,7 +127,7 @@ fun SplashScreen(
 
             Text(
                 text = "AI-Powered Price Intelligence",
-                color = OrangeAccent,
+                color = DeepBlue,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 0.3.sp
@@ -154,7 +142,7 @@ fun SplashScreen(
 
             Text(
                 text = "Version 2.4.1",
-                color = Color.White.copy(alpha = 0.45f),
+                color = DeepBlue.copy(alpha = 0.78f),
                 fontSize = 12.sp
             )
         }
@@ -194,7 +182,7 @@ private fun BouncingDots() {
                     .scale(scale)
                     .size(9.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.55f))
+                    .background(DeepBlue.copy(alpha = 0.72f))
             )
         }
     }

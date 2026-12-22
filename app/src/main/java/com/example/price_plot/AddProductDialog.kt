@@ -1,5 +1,11 @@
-﻿package com.example.price_plot
+package com.example.price_plot
 
+import com.example.price_plot.ui.theme.CardBg
+import com.example.price_plot.ui.theme.SunshineGradient
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.OrangeAccent
+import com.example.price_plot.ui.theme.TextDark
+import com.example.price_plot.ui.theme.TextMedium
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -44,10 +50,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.price_plot.ui.theme.CardBg
-import com.example.price_plot.ui.theme.OrangeAccent
-import com.example.price_plot.ui.theme.TextDark
-import com.example.price_plot.ui.theme.TextMedium
 import com.example.price_plot.viewmodel.FetchState
 import com.example.price_plot.viewmodel.PriceViewModel
 
@@ -77,10 +79,14 @@ fun AddProductDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(CardBg, RoundedCornerShape(16.dp))
-                .padding(20.dp)
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .background(SunshineGradient, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                        .padding(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
                 Text(
                     text       = "Add Product",
                     fontSize   = 20.sp,
@@ -94,6 +100,9 @@ fun AddProductDialog(
                     color     = TextMedium,
                     textAlign = TextAlign.Center
                 )
+                }
+                Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -137,7 +146,7 @@ fun AddProductDialog(
                     ) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp), color = OrangeAccent, strokeWidth = 2.dp)
                         Spacer(modifier = Modifier.size(8.dp))
-                        Text("PricePlot is comparing prices...", color = TextMedium, fontSize = 13.sp)
+                        Text("PriceLens is comparing prices...", color = TextMedium, fontSize = 13.sp)
                     }
                 }
 
@@ -167,7 +176,7 @@ fun AddProductDialog(
                         enabled  = !isLoading,
                         modifier = Modifier.weight(1f),
                         colors   = ButtonDefaults.buttonColors(
-                            containerColor         = OrangeAccent,
+                            containerColor         = DeepBlue,
                             disabledContainerColor = Color.Gray
                         ),
                         shape = RoundedCornerShape(8.dp)
@@ -178,6 +187,7 @@ fun AddProductDialog(
                             color      = Color.White
                         )
                     }
+                }
                 }
             }
         }

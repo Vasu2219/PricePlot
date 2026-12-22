@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.priceLensHeader
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -44,17 +47,15 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.OrangeAccent
 import com.example.price_plot.viewmodel.AuthState
 import com.example.price_plot.viewmodel.AuthViewModel
 
-private val RegBg       = Color(0xFFF2F4F8)
+private val RegBg       = ContentBg
 private val RegCard     = Color(0xFFFFFFFF)
 private val RegGray     = Color(0xFF6B7280)
 private val RegBorder   = Color(0xFFE5E7EB)
-private val RegDark     = Color(0xFF111827)
-private val RegLinkBlue = Color(0xFF1C5FD6)
+private val RegDark     = DeepBlue
+private val RegLinkBlue = DeepBlue
 private val RegErrorRed = Color(0xFFEF4444)
 
 @Composable
@@ -93,10 +94,10 @@ fun RegisterScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(RegCard)
+                .priceLensHeader()
                 .padding(horizontal = 24.dp)
         ) {
-            Spacer(modifier = Modifier.height(52.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             // Back arrow
             Box(
@@ -111,7 +112,10 @@ fun RegisterScreen(
             Spacer(modifier = Modifier.height(24.dp))
             Text("Create Account 🚀", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = RegDark)
             Spacer(modifier = Modifier.height(6.dp))
-            Text("Join PriceSense and start saving", fontSize = 14.sp, color = RegGray)
+            Text("Join PriceLens and start saving", fontSize = 14.sp, color = DeepBlue)
+            Spacer(modifier = Modifier.height(24.dp))
+        }
+        Column(Modifier.fillMaxWidth().background(RegCard).padding(horizontal = 24.dp)) {
             Spacer(modifier = Modifier.height(28.dp))
 
             // Error
@@ -185,7 +189,7 @@ fun RegisterScreen(
                 modifier = Modifier
                     .fillMaxWidth().height(54.dp)
                     .clip(RoundedCornerShape(30.dp))
-                    .background(if (isLoading) OrangeAccent.copy(alpha = 0.6f) else OrangeAccent)
+                    .background(if (isLoading) DeepBlue.copy(alpha = 0.6f) else DeepBlue)
                     .clickable(enabled = !isLoading) {
                         if (password != confirmPassword) {
                             errorMsg = "Passwords do not match"
@@ -220,7 +224,7 @@ fun RegisterScreen(
 
 @Composable
 private fun FieldLabel(text: String) {
-    Text(text, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Color(0xFF111827))
+    Text(text, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = DeepBlue)
     Spacer(modifier = Modifier.height(8.dp))
 }
 
@@ -228,5 +232,5 @@ private fun FieldLabel(text: String) {
 private fun fieldColors() = OutlinedTextFieldDefaults.colors(
     focusedContainerColor   = Color(0xFFFFFFFF), unfocusedContainerColor = Color(0xFFFFFFFF),
     focusedBorderColor      = DeepBlue,          unfocusedBorderColor    = Color(0xFFE5E7EB),
-    focusedTextColor        = Color(0xFF111827),  unfocusedTextColor      = Color(0xFF111827)
+    focusedTextColor        = DeepBlue,  unfocusedTextColor      = DeepBlue
 )

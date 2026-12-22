@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.priceLensHeader
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -48,17 +51,15 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.OrangeAccent
 import com.example.price_plot.viewmodel.AuthState
 import com.example.price_plot.viewmodel.AuthViewModel
 
-private val LightBg      = Color(0xFFF2F4F8)
+private val LightBg      = ContentBg
 private val CardWhite    = Color(0xFFFFFFFF)
 private val LabelGray    = Color(0xFF6B7280)
 private val BorderGray   = Color(0xFFE5E7EB)
-private val TextDark     = Color(0xFF111827)
-private val LinkBlue     = Color(0xFF1C5FD6)
+private val TextDark     = DeepBlue
+private val LinkBlue     = DeepBlue
 private val ErrorRed     = Color(0xFFEF4444)
 
 @Composable
@@ -98,10 +99,10 @@ fun LoginScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(CardWhite)
+                .priceLensHeader()
                 .padding(horizontal = 24.dp)
         ) {
-            Spacer(modifier = Modifier.height(52.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             // Back arrow
             Box(
@@ -119,7 +120,10 @@ fun LoginScreen(
 
             Text("Welcome Back 👋", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = TextDark)
             Spacer(modifier = Modifier.height(6.dp))
-            Text("Sign in to your PriceSense account", fontSize = 14.sp, color = LabelGray)
+            Text("Sign in to your PriceLens account", fontSize = 14.sp, color = DeepBlue)
+            Spacer(modifier = Modifier.height(24.dp))
+        }
+        Column(Modifier.fillMaxWidth().background(CardWhite).padding(horizontal = 24.dp)) {
             Spacer(modifier = Modifier.height(32.dp))
 
             // Error message
@@ -198,7 +202,7 @@ fun LoginScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .clip(RoundedCornerShape(30.dp))
-                    .background(if (isLoading) OrangeAccent.copy(alpha = 0.6f) else OrangeAccent)
+                    .background(if (isLoading) DeepBlue.copy(alpha = 0.6f) else DeepBlue)
                     .clickable(enabled = !isLoading) { authViewModel.login(email, password) },
                 contentAlignment = Alignment.Center
             ) {

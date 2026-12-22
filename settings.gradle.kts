@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "price_plot"
+rootProject.name = "PriceLens"
 include(":app")
  

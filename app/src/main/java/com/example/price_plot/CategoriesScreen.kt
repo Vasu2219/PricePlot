@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,11 +32,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.price_plot.ui.theme.DeepBlue
 
-private val CatBg       = Color(0xFFF2F4F8)
+private val CatBg       = ContentBg
 private val CatCardWhite = Color(0xFFFFFFFF)
-private val CatTextDark  = Color(0xFF111827)
+private val CatTextDark  = DeepBlue
 private val CatTextGray  = Color(0xFF6B7280)
 private val CatBorderGray = Color(0xFFE5E7EB)
 private val CatAiGreen   = Color(0xFF22C55E)
@@ -48,16 +50,16 @@ data class CategoryItem(
 
 private val allCategories = listOf(
     CategoryItem("🏠", "Home &\nKitchen",  "2,840 products", Color(0xFFFFF7ED)),
-    CategoryItem("📱", "Electronics",      "5,120 products", Color(0xFFEFF6FF)),
+    CategoryItem("📱", "Electronics",      "5,120 products", Color(0xFFFFF3C9)),
     CategoryItem("👗", "Fashion",           "8,900 products", Color(0xFFFDF4FF)),
     CategoryItem("📚", "Books",             "12,450 products", Color(0xFFF0FDF4)),
-    CategoryItem("🎮", "Gaming",            "1,390 products", Color(0xFFEFF6FF)),
+    CategoryItem("🎮", "Gaming",            "1,390 products", Color(0xFFFFF3C9)),
     CategoryItem("💄", "Beauty",            "3,200 products", Color(0xFFFFF1F2)),
     CategoryItem("🏋️", "Sports",           "2,700 products", Color(0xFFFFFBEB)),
     CategoryItem("🧸", "Toys",              "1,500 products", Color(0xFFFFF7ED)),
     CategoryItem("🛋️", "Furniture",        "1,240 products", Color(0xFFF0F9FF)),
     CategoryItem("🌿", "Garden",            "890 products",   Color(0xFFF0FDF4)),
-    CategoryItem("🚗", "Automotive",        "2,100 products", Color(0xFFEFF6FF)),
+    CategoryItem("🚗", "Automotive",        "2,100 products", Color(0xFFFFF3C9)),
     CategoryItem("💊", "Health",            "3,400 products", Color(0xFFFFF1F2))
 )
 
@@ -70,17 +72,17 @@ fun CategoriesScreen(onCategoryClick: (CategoryItem) -> Unit = {}) {
             .fillMaxSize()
             .background(CatBg)
     ) {
-        // ── Blue header ───────────────────────────────────────────────────────
+        // ── Header ───────────────────────────────────────────────────────
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DeepBlue)
+                .priceLensHeader()
                 .padding(horizontal = 20.dp)
-                .padding(top = 36.dp, bottom = 16.dp)
+                .padding(top = 14.dp, bottom = 16.dp)
         ) {
             Text(
                 text = "All Categories",
-                color = Color.White,
+                color = DeepBlue,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
             )

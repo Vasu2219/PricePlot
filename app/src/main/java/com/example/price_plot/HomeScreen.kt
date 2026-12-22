@@ -1,5 +1,11 @@
-﻿package com.example.price_plot
+package com.example.price_plot
 
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.GoldenYellow
+import com.example.price_plot.ui.theme.GreenButton
+import com.example.price_plot.ui.theme.OrangeAccent
+import com.example.price_plot.ui.theme.priceLensHeader
 import android.app.Activity
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -20,6 +26,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.ShoppingCart
@@ -46,21 +53,16 @@ import coil.compose.AsyncImage
 import com.example.price_plot.data.model.CartItemApi
 import com.example.price_plot.data.model.SearchHistoryItem
 import com.example.price_plot.data.model.WishlistItemApi
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.GreenButton
-import com.example.price_plot.ui.theme.OrangeAccent
 import com.example.price_plot.viewmodel.PriceViewModel
 
 // Palette
-private val ContentBg  = Color(0xFFF2F4F8)
 private val CardWhite  = Color(0xFFFFFFFF)
-private val TextDark   = Color(0xFF111827)
+private val TextDark   = DeepBlue
 private val TextMedium = Color(0xFF4B5563)
-private val TextLight  = Color(0xFF9CA3AF)
+private val TextLight  = Color(0xFF60697A)
 private val DealRed    = Color(0xFFEF4444)
-private val NavBlue    = Color(0xFF1642C4)
-private val RsGreen    = Color(0xFF10B981)
-private val RsOrange   = Color(0xFFEA580C)
+private val RsGreen    = GreenButton
+private val RsOrange   = OrangeAccent
 
 // Product type kept for ProductDetailScreen.kt compatibility
 enum class PriceBadge { WAIT, MONITOR, BUY_NOW, NONE }
@@ -118,7 +120,7 @@ fun HomeScreen(
         )
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(ContentBg)) {
+    Box(modifier = Modifier.fillMaxSize().background(ContentBg).navigationBarsPadding()) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -176,8 +178,8 @@ fun HomeScreen(
         FloatingActionButton(
             onClick        = { showAddProductDialog = true },
             modifier       = Modifier.align(Alignment.BottomCenter).padding(bottom = 76.dp),
-            containerColor = OrangeAccent,
-            contentColor   = Color.White,
+            containerColor = GoldenYellow,
+            contentColor   = DeepBlue,
             shape          = CircleShape
         ) {
             Icon(Icons.Filled.Add, contentDescription = "Compare Prices")
@@ -212,56 +214,36 @@ private fun HomeContent(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 16.dp)
     ) {
-        // Header
         item {
-            HomeHeader(
-                userName             = userName,
-                profilePicUri        = profilePicUri,
-                onNotificationsClick = onNotificationsClick,
-                onProfileClick       = onProfileClick
-            )
-        }
-
-        // URL paste hero card
-        item {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(DeepBlue)
-                    .padding(horizontal = 16.dp)
-                    .padding(bottom = 20.dp)
+            Column(
+                Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
+                    .priceLensHeader()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 18.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(Color.White.copy(alpha = 0.14f))
-                        .clickable { onAddProductClick() }
-                        .padding(horizontal = 18.dp, vertical = 18.dp)
+                HomeHeader(userName, profilePicUri, onNotificationsClick, onProfileClick)
+                Column(
+                    Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(Color.White.copy(alpha = 0.36f))
+                        .clickable(onClickLabel = "Compare prices", onClick = onAddProductClick)
+                        .padding(16.dp)
                 ) {
+                    Text("Compare product prices", color = DeepBlue, fontSize = 20.sp,
+                        lineHeight = 25.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(10.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                "Compare product prices",
-                                color = Color.White,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                "Paste any Amazon, Flipkart or product link",
-                                color = Color.White.copy(alpha = 0.80f),
-                                fontSize = 12.sp
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
+                        Text("Paste any Amazon, Flipkart or product link",
+                            color = Color(0xFF303B51), fontSize = 14.sp, lineHeight = 20.sp,
+                            modifier = Modifier.weight(1f))
+                        Spacer(Modifier.width(12.dp))
                         Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(OrangeAccent)
-                                .padding(horizontal = 14.dp, vertical = 8.dp)
+                            Modifier.clip(RoundedCornerShape(14.dp)).background(DeepBlue)
+                                .defaultMinSize(minWidth = 80.dp, minHeight = 48.dp)
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Text("Go \u2192", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                            Text("Go →", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -273,7 +255,7 @@ private fun HomeContent(
             item {
                 HomeSectionHeader(
                     title    = "Recent Searches",
-                    subtitle = "${searchHistory.size} products",
+                    subtitle = if (searchHistory.size == 1) "1 product" else "${searchHistory.size} products",
                     onViewAll = onViewSearchesClick
                 )
             }
@@ -293,7 +275,7 @@ private fun HomeContent(
         item {
             HomeSectionHeader(
                 title     = "My Cart",
-                subtitle  = if (cart.isNotEmpty()) "${cart.size} items" else null,
+                subtitle  = if (cart.size == 1) "1 item" else if (cart.isNotEmpty()) "${cart.size} items" else null,
                 onViewAll = onViewCartClick
             )
         }
@@ -322,7 +304,7 @@ private fun HomeContent(
         item {
             HomeSectionHeader(
                 title     = "My Wishlist",
-                subtitle  = if (wishlist.isNotEmpty()) "${wishlist.size} items" else null,
+                subtitle  = if (wishlist.size == 1) "1 item" else if (wishlist.isNotEmpty()) "${wishlist.size} items" else null,
                 onViewAll = onViewWishlistClick
             )
             if (wishlist.isEmpty()) {
@@ -385,7 +367,7 @@ private fun LargeProductCard(item: SearchHistoryItem, onClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(160.dp)
-                .background(Color(0xFFF0F4FF)),
+                .background(Color(0xFFFFF3D2)),
             contentAlignment = Alignment.Center
         ) {
             if (!item.productImageUrl.isNullOrBlank()) {
@@ -411,7 +393,7 @@ private fun LargeProductCard(item: SearchHistoryItem, onClick: () -> Unit) {
                 )
                 Text(
                     "Best on ${item.bestPlatform ?: ""}",
-                    color = RsGreen, fontSize = 10.sp, fontWeight = FontWeight.Medium
+                    color = RsGreen, fontSize = 11.sp, fontWeight = FontWeight.Medium
                 )
             }
         }
@@ -432,7 +414,7 @@ private fun LargeWishlistCard(item: WishlistItemApi, onClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(160.dp)
-                .background(Color(0xFFF5F0FF)),
+                .background(Color(0xFFFFF3D2)),
             contentAlignment = Alignment.Center
         ) {
             if (!item.productImageUrl.isNullOrBlank()) {
@@ -484,7 +466,7 @@ private fun LargeCartCard(item: CartItemApi, onClick: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(160.dp)
-                .background(Color(0xFFF0F4FF)),
+                .background(Color(0xFFFFF3D2)),
             contentAlignment = Alignment.Center
         ) {
             if (!item.productImageUrl.isNullOrBlank()) {
@@ -534,71 +516,35 @@ private fun HomeHeader(
     }
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(DeepBlue)
-            .padding(horizontal = 16.dp, vertical = 18.dp)
-            .padding(top = 28.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text  = greeting,
-                    color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 13.sp
-                )
+        Text(
+            text = androidx.compose.ui.text.buildAnnotatedString {
+                append(greeting)
                 if (userName.isNotBlank()) {
-                    Text(
-                        text  = ", ",
-                        color = Color.White.copy(alpha = 0.85f),
-                        fontSize = 13.sp
-                    )
-                    Text(
-                        text  = "$userName \uD83E\uDDE1",
-                        color = Color.White.copy(alpha = 0.85f),
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                } else {
-                    Text(
-                        text  = " \uD83E\uDDE1",
-                        color = Color.White.copy(alpha = 0.85f),
-                        fontSize = 13.sp
-                    )
+                    append(", ")
+                    pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold))
+                    append(userName)
+                    pop()
                 }
-            }
+                append(" 🧡")
+            },
+            color = DeepBlue, fontSize = 17.sp, lineHeight = 22.sp,
+            modifier = Modifier.weight(1f).padding(start = 5.dp)
+        )
+        androidx.compose.material3.IconButton(onClick = onNotificationsClick) {
+            Icon(Icons.Outlined.Notifications, "Notifications", tint = DeepBlue)
         }
-        // Notification bell
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.15f))
-                .clickable { onNotificationsClick() },
-            contentAlignment = Alignment.Center
-        ) {
-            Text("\uD83D\uDD14", fontSize = 17.sp)
-        }
-        Spacer(modifier = Modifier.width(10.dp))
-        // Avatar — taps to Profile
-        Box(
-            modifier = Modifier
-                .size(38.dp)
-                .clip(CircleShape)
-                .background(Color(0xFF93C5FD))
-                .clickable { onProfileClick() },
-            contentAlignment = Alignment.Center
-        ) {
-            if (!profilePicUri.isNullOrBlank()) {
-                AsyncImage(
-                    model = profilePicUri,
-                    contentDescription = "Profile",
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
-                )
-            } else {
-                Text("\uD83D\uDC64", fontSize = 18.sp)
+        androidx.compose.material3.IconButton(onClick = onProfileClick) {
+            Box(Modifier.size(36.dp).clip(CircleShape).background(DeepBlue),
+                contentAlignment = Alignment.Center) {
+                if (!profilePicUri.isNullOrBlank()) {
+                    AsyncImage(model = profilePicUri, contentDescription = "Profile",
+                        modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                } else {
+                    Icon(Icons.Filled.Person, "Profile", tint = Color.White, modifier = Modifier.size(21.dp))
+                }
             }
         }
     }
@@ -643,14 +589,15 @@ fun AppBottomNavBar(
                     Icon(
                         imageVector = if (isActive) item.filledIcon else item.outlinedIcon,
                         contentDescription = item.label,
-                        tint = if (isActive) NavBlue else Color(0xFF9CA3AF),
-                        modifier = Modifier.size(24.dp)
+                        tint = if (isActive) DeepBlue else Color(0xFF687080),
+                        modifier = Modifier.background(if (isActive) GoldenYellow else Color.Transparent, CircleShape)
+                            .padding(horizontal = 11.dp, vertical = 2.dp).size(21.dp)
                     )
                     Text(
                         text = item.label,
                         fontSize = 10.sp,
                         fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
-                        color = if (isActive) NavBlue else Color(0xFF9CA3AF)
+                        color = if (isActive) DeepBlue else Color(0xFF687080)
                     )
                 }
             }

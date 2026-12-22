@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,10 +25,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val OrdBlue      = Color(0xFF1565C0)
-private val OrdBg        = Color(0xFFF2F4F8)
+private val OrdBlue      = DeepBlue
+private val OrdBg        = ContentBg
 private val OrdCard      = Color.White
-private val OrdTextDark  = Color(0xFF111827)
+private val OrdTextDark  = DeepBlue
 private val OrdTextGray  = Color(0xFF6B7280)
 private val OrdGreen     = Color(0xFF16A34A)
 private val OrdRed       = Color(0xFFEF4444)
@@ -68,12 +71,12 @@ fun MyOrdersScreen(onBack: () -> Unit) {
             .fillMaxSize()
             .background(OrdBg)
     ) {
-        // ── Blue header ───────────────────────────────────────────────────────
+        // ── Header ───────────────────────────────────────────────────────
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(OrdBlue)
-                .padding(top = 36.dp, bottom = 0.dp)
+                .priceLensHeader()
+                .padding(top = 4.dp, bottom = 0.dp)
         ) {
             Row(
                 modifier = Modifier
@@ -85,19 +88,19 @@ fun MyOrdersScreen(onBack: () -> Unit) {
                     modifier = Modifier
                         .size(34.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.2f))
+                        .background(Color.White.copy(alpha = 0.36f))
                         .clickable { onBack() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.Filled.ArrowBack, contentDescription = "Back",
-                        tint = Color.White, modifier = Modifier.size(18.dp))
+                        tint = DeepBlue, modifier = Modifier.size(18.dp))
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
-                    Text("My Orders", color = Color.White,
+                    Text("My Orders", color = DeepBlue,
                         fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Text("${allOrders.size} total orders",
-                        color = Color.White.copy(alpha = 0.75f), fontSize = 12.sp)
+                        color = DeepBlue.copy(alpha = 0.8f), fontSize = 12.sp)
                 }
             }
 
@@ -113,14 +116,14 @@ fun MyOrdersScreen(onBack: () -> Unit) {
                     ) {
                         Text(
                             label,
-                            color = if (isActive) Color.White else Color.White.copy(alpha = 0.55f),
+                            color = if (isActive) DeepBlue else DeepBlue.copy(alpha = 0.8f),
                             fontSize = 13.sp,
                             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal
                         )
                         if (isActive) {
                             Spacer(modifier = Modifier.height(4.dp))
                             Box(modifier = Modifier.width(24.dp).height(3.dp)
-                                .clip(RoundedCornerShape(2.dp)).background(Color.White))
+                                .clip(RoundedCornerShape(2.dp)).background(DeepBlue))
                         } else {
                             Spacer(modifier = Modifier.height(7.dp))
                         }
@@ -161,7 +164,7 @@ private fun OrderCard(order: OrderItem) {
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFEFF6FF)),
+                    .background(Color(0xFFFFF3C9)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.Outlined.LocalShipping, contentDescription = null,

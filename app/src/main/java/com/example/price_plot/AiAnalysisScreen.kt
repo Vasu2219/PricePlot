@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,10 +25,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val AiBlue      = Color(0xFF1565C0)
-private val AiBg        = Color(0xFFF2F4F8)
+private val AiBlue      = DeepBlue
+private val AiBg        = ContentBg
 private val AiCard      = Color.White
-private val AiTextDark  = Color(0xFF111827)
+private val AiTextDark  = DeepBlue
 private val AiTextGray  = Color(0xFF6B7280)
 private val AiGreen     = Color(0xFF10B981)
 private val AiRed       = Color(0xFFEF4444)
@@ -55,7 +58,7 @@ private val insights = listOf(
         "Cookware prices rising due to steel costs — consider buying now"),
     InsightItem(AiGreen, Color(0xFFECFDF5),
         "Mixer Grinders at 3-year low — excellent time to purchase"),
-    InsightItem(AiBlue, Color(0xFFEFF6FF),
+    InsightItem(AiBlue, Color(0xFFFFF3C9),
         "Air Fryer prices predicted to drop further in next 2 weeks"),
 )
 
@@ -65,23 +68,23 @@ fun AiAnalysisScreen(onBack: () -> Unit) {
         modifier = Modifier.fillMaxSize().background(AiBg),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
-        // ── Blue header ───────────────────────────────────────────────────────
+        // ── Header ───────────────────────────────────────────────────────
         item {
             Column(
-                modifier = Modifier.fillMaxWidth().background(AiBlue)
-                    .padding(top = 36.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
+                modifier = Modifier.fillMaxWidth().priceLensHeader()
+                    .padding(top = 14.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier.size(34.dp).clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.2f)).clickable { onBack() },
+                            .background(Color.White.copy(alpha = 0.36f)).clickable { onBack() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(Icons.Filled.ArrowBack, contentDescription = "Back",
-                            tint = Color.White, modifier = Modifier.size(18.dp))
+                            tint = DeepBlue, modifier = Modifier.size(18.dp))
                     }
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text("AI Analysis 🤖", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("AI Analysis 🤖", color = DeepBlue, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -90,18 +93,18 @@ fun AiAnalysisScreen(onBack: () -> Unit) {
                 Box(
                     modifier = Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(Color.White.copy(alpha = 0.18f))
+                        .background(Color.White.copy(alpha = 0.36f))
                         .padding(16.dp)
                 ) {
                     Column {
                         Text("YOUR SAVINGS INTELLIGENCE",
-                            color = Color.White.copy(alpha = 0.7f), fontSize = 10.sp,
+                            color = DeepBlue.copy(alpha = 0.8f), fontSize = 10.sp,
                             fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(verticalAlignment = Alignment.Bottom) {
-                            Text("₹12,450", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+                            Text("₹12,450", color = DeepBlue, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("saved this year", color = Color.White.copy(alpha = 0.75f),
+                            Text("saved this year", color = DeepBlue.copy(alpha = 0.8f),
                                 fontSize = 12.sp, modifier = Modifier.padding(bottom = 4.dp))
                         }
                         Spacer(modifier = Modifier.height(12.dp))
@@ -198,7 +201,7 @@ fun AiAnalysisScreen(onBack: () -> Unit) {
                         Column {
                             Text("Excellent Saver! 🏆", color = Color.White,
                                 fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                            Text("Top 10% of PriceSense users",
+                            Text("Top 10% of PriceLens users",
                                 color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
                             Spacer(modifier = Modifier.height(6.dp))
                             LinearProgressIndicator(
@@ -219,8 +222,8 @@ fun AiAnalysisScreen(onBack: () -> Unit) {
 @Composable
 private fun AiStatMini(label: String, value: String) {
     Column {
-        Text(label, color = Color.White.copy(alpha = 0.6f), fontSize = 9.sp)
-        Text(value, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(label, color = DeepBlue.copy(alpha = 0.8f), fontSize = 9.sp)
+        Text(value, color = DeepBlue, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

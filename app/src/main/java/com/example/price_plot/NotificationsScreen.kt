@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -21,10 +24,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 // ── Palette ───────────────────────────────────────────────────────────────────
-private val NtfBlue      = Color(0xFF1565C0)
-private val NtfBg        = Color(0xFFF2F4F8)
+private val NtfBlue      = DeepBlue
+private val NtfBg        = ContentBg
 private val NtfCard      = Color.White
-private val NtfTextDark  = Color(0xFF111827)
+private val NtfTextDark  = DeepBlue
 private val NtfTextGray  = Color(0xFF6B7280)
 private val NtfUnreadDot = Color(0xFF3B82F6)
 private val NtfUnreadBg  = Color(0xFFFFFBEB)
@@ -55,7 +58,7 @@ private val allNotifications = listOf(
         cardBg = Color(0xFFFFFBEB), tag = "price"
     ),
     NotifItem(
-        icon = "🤖", iconBg = Color(0xFFEFF6FF),
+        icon = "🤖", iconBg = Color(0xFFFFF3C9),
         title = "AI Price Prediction",
         description = "Prestige Pressure Cooker price will rise 15% tomorrow. Buy now!",
         time = "1 hr ago", isUnread = true,
@@ -76,7 +79,7 @@ private val allNotifications = listOf(
         cardBg = Color(0xFFF0FDF4), tag = "price"
     ),
     NotifItem(
-        icon = "🤖", iconBg = Color(0xFFEFF6FF),
+        icon = "🤖", iconBg = Color(0xFFFFF3C9),
         title = "Weekly AI Report",
         description = "Your AI tracked 12 products this week. Potential savings: ₹2,340",
         time = "2 days ago", isUnread = false,
@@ -118,12 +121,12 @@ fun NotificationsScreen(onBack: () -> Unit) {
             .fillMaxSize()
             .background(NtfBg)
     ) {
-        // ── Blue header ───────────────────────────────────────────────────────
+        // ── Header ───────────────────────────────────────────────────────
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(NtfBlue)
-                .padding(top = 36.dp, bottom = 0.dp)
+                .priceLensHeader()
+                .padding(top = 4.dp, bottom = 0.dp)
         ) {
             Row(
                 modifier = Modifier
@@ -135,35 +138,35 @@ fun NotificationsScreen(onBack: () -> Unit) {
                     modifier = Modifier
                         .size(34.dp)
                         .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.2f))
+                        .background(Color.White.copy(alpha = 0.36f))
                         .clickable { onBack() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         Icons.Filled.ArrowBack, contentDescription = "Back",
-                        tint = Color.White, modifier = Modifier.size(18.dp)
+                        tint = DeepBlue, modifier = Modifier.size(18.dp)
                     )
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        "Notifications", color = Color.White,
+                        "Notifications", color = DeepBlue,
                         fontSize = 20.sp, fontWeight = FontWeight.Bold
                     )
                     Text(
                         "$unreadCount unread",
-                        color = Color.White.copy(alpha = 0.75f), fontSize = 12.sp
+                        color = DeepBlue.copy(alpha = 0.8f), fontSize = 12.sp
                     )
                 }
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(Color.White.copy(alpha = 0.2f))
+                        .background(Color.White.copy(alpha = 0.36f))
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                         .clickable { }
                 ) {
                     Text(
-                        "Mark all read", color = Color.White,
+                        "Mark all read", color = DeepBlue,
                         fontSize = 12.sp, fontWeight = FontWeight.Medium
                     )
                 }
@@ -186,7 +189,7 @@ fun NotificationsScreen(onBack: () -> Unit) {
                     ) {
                         Text(
                             text = label,
-                            color = if (isActive) Color.White else Color.White.copy(alpha = 0.55f),
+                            color = if (isActive) DeepBlue else DeepBlue.copy(alpha = 0.8f),
                             fontSize = 13.sp,
                             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal
                         )
@@ -197,7 +200,7 @@ fun NotificationsScreen(onBack: () -> Unit) {
                                     .width(28.dp)
                                     .height(3.dp)
                                     .clip(RoundedCornerShape(2.dp))
-                                    .background(Color.White)
+                                    .background(DeepBlue)
                             )
                         } else {
                             Spacer(modifier = Modifier.height(7.dp))

@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -74,7 +77,7 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
         PriceBadge.NONE    -> "🤖"
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color(0xFFF2F4F8))) {
+    Box(modifier = Modifier.fillMaxSize().background(ContentBg)) {
 
         LazyColumn(modifier = Modifier.fillMaxSize().padding(bottom = 72.dp)) {
 
@@ -83,8 +86,8 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color(0xFF1565C0))
-                        .padding(top = 38.dp, bottom = 14.dp)
+                        .priceLensHeader()
+                        .padding(top = 14.dp, bottom = 14.dp)
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -93,17 +96,17 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.20f))
+                            .background(Color.White.copy(alpha = 0.36f))
                             .clickable { onBack() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(Icons.Filled.ArrowBack, "Back",
-                            tint = Color.White, modifier = Modifier.size(20.dp))
+                            tint = DeepBlue, modifier = Modifier.size(20.dp))
                     }
                     Spacer(Modifier.width(12.dp))
                     Text(
                         product.name.replace("\n", " "),
-                        color = Color.White,
+                        color = DeepBlue,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f),
@@ -115,11 +118,11 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.20f)),
+                            .background(Color.White.copy(alpha = 0.36f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(Icons.Filled.Share, "Share",
-                            tint = Color.White, modifier = Modifier.size(18.dp))
+                            tint = DeepBlue, modifier = Modifier.size(18.dp))
                     }
                     Spacer(Modifier.width(8.dp))
                     // Wishlist heart
@@ -127,14 +130,14 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.20f))
+                            .background(Color.White.copy(alpha = 0.36f))
                             .clickable { AppState.toggleWishlist(product) },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             if (inWishlist) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                             "Wishlist",
-                            tint = if (inWishlist) Color(0xFFFF6B6B) else Color.White,
+                            tint = if (inWishlist) Color(0xFFB42338) else DeepBlue,
                             modifier = Modifier.size(18.dp)
                         )
                     }
@@ -185,7 +188,7 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                     Spacer(Modifier.height(4.dp))
                     Text(
                         product.name.replace("\n", " "),
-                        color = Color(0xFF111827), fontSize = 17.sp,
+                        color = DeepBlue, fontSize = 17.sp,
                         fontWeight = FontWeight.Bold, lineHeight = 23.sp
                     )
                     Spacer(Modifier.height(6.dp))
@@ -203,7 +206,7 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
                             "₹${"%,d".format(product.price)}",
-                            color = Color(0xFF111827), fontSize = 24.sp, fontWeight = FontWeight.ExtraBold
+                            color = DeepBlue, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(
@@ -294,7 +297,7 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                         .padding(16.dp)
                 ) {
                     Text("📊 7-Day Price Forecast",
-                        color = Color(0xFF111827), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        color = DeepBlue, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     Text("Historical price trend & AI prediction",
                         color = Color(0xFF9CA3AF), fontSize = 11.sp)
 
@@ -416,7 +419,7 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                                 ) {
                                     Text(key, fontSize = 12.sp, color = Color(0xFF6B7280),
                                         modifier = Modifier.weight(1f))
-                                    Text(value, fontSize = 12.sp, color = Color(0xFF111827),
+                                    Text(value, fontSize = 12.sp, color = DeepBlue,
                                         fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                                 }
                                 if (i < getProductSpecs(product).size - 1) {
@@ -458,11 +461,11 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                         .clickable { if (quantity > 1) quantity-- },
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("−", fontSize = 18.sp, color = Color(0xFF111827), fontWeight = FontWeight.Bold)
+                    Text("−", fontSize = 18.sp, color = DeepBlue, fontWeight = FontWeight.Bold)
                 }
                 Text(
                     "$quantity",
-                    fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Color(0xFF111827),
+                    fontSize = 15.sp, fontWeight = FontWeight.Bold, color = DeepBlue,
                     modifier = Modifier.padding(horizontal = 14.dp)
                 )
                 Box(
@@ -473,7 +476,7 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
                         .clickable { quantity++ },
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("+", fontSize = 18.sp, color = Color(0xFF111827), fontWeight = FontWeight.Bold)
+                    Text("+", fontSize = 18.sp, color = DeepBlue, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -505,7 +508,7 @@ fun ProductDetailScreen(product: Product, onBack: () -> Unit) {
 private fun PriceLineChart(data: List<Float>, currentPrice: Float, predictedPrice: Float) {
     val lineColor = Color(0xFF1565C0)
     val predColor = Color(0xFFF97316)
-    val fillColor = Color(0xFFE3F2FD)
+    val fillColor = Color(0xFFFFE9A3)
 
     Canvas(
         modifier = Modifier

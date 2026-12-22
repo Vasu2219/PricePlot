@@ -1,9 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.PricePlot" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.PriceLens" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#172238</item>
+        <item name="colorSecondary">#FFC107</item>
+        <item name="android:windowBackground">#FFFBF1</item>
     </style>
 
-    <style name="Theme.PricePlot" parent="Base.Theme.PricePlot" />
+    <style name="Theme.PriceLens" parent="Base.Theme.PriceLens" />
 </resources>

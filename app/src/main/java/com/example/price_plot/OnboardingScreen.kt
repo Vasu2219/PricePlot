@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.SunshineGradient
+import com.example.price_plot.ui.theme.Sunset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,11 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.DeepBlueDark
-import com.example.price_plot.ui.theme.DeepBlueLight
-import com.example.price_plot.ui.theme.OrangeAccent
-import com.example.price_plot.ui.theme.TextGray
 
 /**
  * Generic onboarding page.
@@ -59,7 +57,7 @@ fun OnboardingScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(DeepBlue)
+            .background(SunshineGradient)
     ) {
         // ── Background decorative circles ─────────────────────────────────────
         Box(
@@ -67,7 +65,7 @@ fun OnboardingScreen(
                 .size(300.dp)
                 .align(Alignment.TopEnd)
                 .clip(CircleShape)
-                .background(DeepBlueLight.copy(alpha = 0.25f))
+                .background(Color.White.copy(alpha = 0.25f))
         )
         Box(
             modifier = Modifier
@@ -75,14 +73,14 @@ fun OnboardingScreen(
                 .align(Alignment.TopEnd)
                 .padding(top = 50.dp, end = 50.dp)
                 .clip(CircleShape)
-                .background(DeepBlueDark.copy(alpha = 0.35f))
+                .background(Sunset.copy(alpha = 0.35f))
         )
         Box(
             modifier = Modifier
                 .size(300.dp)
                 .align(Alignment.BottomStart)
                 .clip(CircleShape)
-                .background(DeepBlueDark.copy(alpha = 0.35f))
+                .background(Sunset.copy(alpha = 0.35f))
         )
         Box(
             modifier = Modifier
@@ -90,13 +88,13 @@ fun OnboardingScreen(
                 .align(Alignment.BottomStart)
                 .padding(start = 60.dp, bottom = 50.dp)
                 .clip(CircleShape)
-                .background(DeepBlueLight.copy(alpha = 0.20f))
+                .background(Color.White.copy(alpha = 0.20f))
         )
 
         // ── Skip button ───────────────────────────────────────────────────────
         Text(
             text = "Skip",
-            color = Color.White.copy(alpha = 0.75f),
+            color = DeepBlue,
             fontSize = 15.sp,
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -144,7 +142,7 @@ fun OnboardingScreen(
             // Title
             Text(
                 text = title,
-                color = Color.White,
+                color = DeepBlue,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
@@ -156,7 +154,7 @@ fun OnboardingScreen(
             // Description
             Text(
                 text = description,
-                color = TextGray,
+                color = DeepBlue,
                 fontSize = 15.sp,
                 textAlign = TextAlign.Center,
                 lineHeight = 23.sp
@@ -226,8 +224,8 @@ fun StepDotsIndicator(totalSteps: Int, currentStep: Int) {
                     )
                     .clip(CircleShape)
                     .background(
-                        if (isActive) OrangeAccent
-                        else Color.White.copy(alpha = 0.40f)
+                        if (isActive) DeepBlue
+                        else DeepBlue.copy(alpha = 0.25f)
                     )
             )
         }

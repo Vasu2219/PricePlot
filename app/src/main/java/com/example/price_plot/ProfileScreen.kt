@@ -1,5 +1,10 @@
-﻿package com.example.price_plot
+package com.example.price_plot
 
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.SunshineGradient
+import androidx.compose.material.icons.filled.Person
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,12 +59,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.example.price_plot.ui.theme.DeepBlue
 import com.example.price_plot.viewmodel.PriceViewModel
 
-private val ProfBg        = Color(0xFFF2F4F8)
+private val ProfBg        = ContentBg
 private val ProfCardWhite = Color(0xFFFFFFFF)
-private val ProfTextDark  = Color(0xFF111827)
+private val ProfTextDark  = DeepBlue
 private val ProfTextGray  = Color(0xFF6B7280)
 private val ProfGreen     = Color(0xFF16A34A)
 private val ProfRed       = Color(0xFFEF4444)
@@ -139,14 +143,14 @@ fun ProfileScreen(
             .fillMaxSize()
             .background(ProfBg)
     ) {
-        // Blue header with user info
+        // Match the home banner.
         item {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(DeepBlue)
+                    .priceLensHeader()
                     .padding(horizontal = 20.dp)
-                    .padding(top = 36.dp, bottom = 20.dp)
+                    .padding(top = 12.dp, bottom = 20.dp)
             ) {
                 // Avatar + name row
                 Row(
@@ -157,7 +161,7 @@ fun ProfileScreen(
                         modifier = Modifier
                             .size(56.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF6B7280).copy(alpha = 0.60f))
+                            .background(DeepBlue)
                             .clickable { pickImageLauncher.launch("image/*") },
                         contentAlignment = Alignment.Center
                     ) {
@@ -169,7 +173,7 @@ fun ProfileScreen(
                                 contentScale = ContentScale.Crop
                             )
                         } else {
-                            Text("\uD83D\uDC64", fontSize = 28.sp)
+                            Icon(Icons.Filled.Person, "Choose profile picture", Modifier.size(32.dp), tint = Color.White)
                         }
                     }
 
@@ -178,14 +182,14 @@ fun ProfileScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = displayName,
-                            color = Color.White,
+                            color = DeepBlue,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold
                         )
                         if (displayEmail.isNotBlank()) {
                             Text(
                                 text = displayEmail,
-                                color = Color.White.copy(alpha = 0.75f),
+                                color = DeepBlue.copy(alpha = 0.86f),
                                 fontSize = 12.sp
                             )
                         }
@@ -194,7 +198,7 @@ fun ProfileScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color.White.copy(alpha = 0.20f))
+                            .background(DeepBlue)
                             .clickable { showEditDialog = true }
                             .padding(horizontal = 14.dp, vertical = 6.dp)
                     ) {
@@ -223,21 +227,21 @@ fun ProfileScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(Color.White.copy(alpha = 0.15f))
+                                .background(Color.White.copy(alpha = 0.36f))
                                 .padding(vertical = 12.dp, horizontal = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Icon(icon, contentDescription = label,
-                                tint = Color.White, modifier = Modifier.size(22.dp))
+                                tint = DeepBlue, modifier = Modifier.size(22.dp))
                             Text(
                                 text = value,
-                                color = Color.White,
+                                color = DeepBlue,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
                             Text(
                                 text = label,
-                                color = Color.White.copy(alpha = 0.70f),
+                                color = DeepBlue,
                                 fontSize = 10.sp
                             )
                         }
@@ -293,7 +297,11 @@ private fun EditProfileDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Edit Profile", fontWeight = FontWeight.Bold) },
+        title = {
+            Text("Edit Profile", fontWeight = FontWeight.Bold, color = DeepBlue,
+                modifier = Modifier.fillMaxWidth().background(SunshineGradient, RoundedCornerShape(14.dp))
+                    .padding(horizontal = 16.dp, vertical = 12.dp))
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(

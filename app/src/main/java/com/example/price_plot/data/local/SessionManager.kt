@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -15,6 +16,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 class SessionManager(private val context: Context) {
 
     companion object {
+        private val KEY_SIGNED_OUT = booleanPreferencesKey("signed_out")
         private val KEY_TOKEN       = stringPreferencesKey("auth_token")
         private val KEY_USER_ID     = intPreferencesKey("user_id")
         private val KEY_USERNAME    = stringPreferencesKey("username")
@@ -24,6 +26,7 @@ class SessionManager(private val context: Context) {
 
     // ── Observe token as Flow ─────────────────────────────────────────────────
     val authToken:  Flow<String?> = context.dataStore.data.map { it[KEY_TOKEN] }
+    val signedOut: Flow<Boolean> = context.dataStore.data.map { it[KEY_SIGNED_OUT] == true }
     val userId:     Flow<Int?>    = context.dataStore.data.map { it[KEY_USER_ID] }
     val username:   Flow<String?> = context.dataStore.data.map { it[KEY_USERNAME] }
     val email:      Flow<String?> = context.dataStore.data.map { it[KEY_EMAIL] }
@@ -34,7 +37,9 @@ class SessionManager(private val context: Context) {
     }
 
     suspend fun saveSession(token: String, userId: Int, username: String, email: String) {
+        require(token.isNotBlank())
         context.dataStore.edit { prefs ->
+            prefs.remove(KEY_SIGNED_OUT)
             prefs[KEY_TOKEN]    = token
             prefs[KEY_USER_ID]  = userId
             prefs[KEY_USERNAME] = username
@@ -42,7 +47,22 @@ class SessionManager(private val context: Context) {
         }
     }
 
-    suspend fun clearSession() {
-        context.dataStore.edit { it.clear() }
+    suspend fun updateProfile(token: String, username: String, email: String) {
+        context.dataStore.edit { prefs ->
+            if (prefs[KEY_TOKEN] == token) {
+                prefs[KEY_USERNAME] = username
+                prefs[KEY_EMAIL] = email
+            }
+        }
+    }
+
+    suspend fun clearSession(): String? {
+        var previousToken: String? = null
+        context.dataStore.edit { prefs ->
+            previousToken = prefs[KEY_TOKEN]
+            prefs.clear()
+            prefs[KEY_SIGNED_OUT] = true
+        }
+        return previousToken
     }
 }

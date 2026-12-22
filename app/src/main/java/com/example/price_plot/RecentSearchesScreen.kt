@@ -1,5 +1,8 @@
-﻿package com.example.price_plot
+package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
@@ -35,16 +38,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.price_plot.data.model.SearchHistoryItem
 import com.example.price_plot.data.model.SearchHistoryPrice
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.GreenButton
-import com.example.price_plot.ui.theme.OrangeAccent
 import com.example.price_plot.viewmodel.PriceViewModel
 
-private val RsBg       = Color(0xFFF2F4F8)
+private val RsBg       = ContentBg
 private val RsCard     = Color(0xFFFFFFFF)
-private val RsTextDark = Color(0xFF111827)
+private val RsTextDark = DeepBlue
 private val RsTextGray = Color(0xFF6B7280)
-private val RsBlue     = Color(0xFF1565C0)
+private val RsBlue     = DeepBlue
 private val RsGreen    = Color(0xFF10B981)
 private val RsOrange   = Color(0xFFEA580C)
 
@@ -77,18 +77,18 @@ fun RecentSearchesScreen(
             .fillMaxSize()
             .background(RsBg)
     ) {
-        // Blue header
+        // Header
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DeepBlue)
+                .priceLensHeader()
                 .padding(horizontal = 20.dp)
-                .padding(top = 36.dp, bottom = 18.dp)
+                .padding(top = 14.dp, bottom = 18.dp)
         ) {
-            Text("Recent Searches", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text("Recent Searches", color = DeepBlue, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text(
                 "${searchHistory.size} product${if (searchHistory.size == 1) "" else "s"} searched",
-                color = Color.White.copy(alpha = 0.72f), fontSize = 13.sp
+                color = DeepBlue.copy(alpha = 0.8f), fontSize = 13.sp
             )
         }
 
@@ -219,24 +219,24 @@ fun SearchHistoryDetailScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DeepBlue)
+                .priceLensHeader()
                 .padding(horizontal = 16.dp)
-                .padding(top = 36.dp, bottom = 18.dp),
+                .padding(top = 14.dp, bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.20f))
+                    .background(Color.White.copy(alpha = 0.36f))
                     .clickable { onBack() },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.Filled.ArrowBack, contentDescription = "Back",
-                    tint = Color.White, modifier = Modifier.size(20.dp))
+                    tint = DeepBlue, modifier = Modifier.size(20.dp))
             }
             Spacer(modifier = Modifier.width(12.dp))
-            Text("Price Comparison", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text("Price Comparison", color = DeepBlue, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
 
         LazyColumn(
@@ -248,7 +248,7 @@ fun SearchHistoryDetailScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(DeepBlue)
+                        .background(Color(0xFFFFF1C9))
                         .padding(horizontal = 20.dp)
                         .padding(bottom = 20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -274,7 +274,7 @@ fun SearchHistoryDetailScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         item.productName,
-                        color = Color.White, fontSize = 14.sp,
+                        color = DeepBlue, fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
                         lineHeight = 20.sp
@@ -372,7 +372,7 @@ fun SearchHistoryDetailScreen(
                             .weight(1f)
                             .height(50.dp)
                             .clip(RoundedCornerShape(14.dp))
-                            .background(OrangeAccent)
+                            .background(DeepBlue)
                             .clickable { onAddToCart() },
                         contentAlignment = Alignment.Center
                     ) {

@@ -1,5 +1,13 @@
-﻿package com.example.price_plot
+package com.example.price_plot
 
+import com.example.price_plot.ui.theme.CardBg
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.SunshineGradient
+import com.example.price_plot.ui.theme.GreenButton
+import com.example.price_plot.ui.theme.OrangeAccent
+import com.example.price_plot.ui.theme.TextDark
+import com.example.price_plot.ui.theme.TextMedium
 import androidx.activity.ComponentActivity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -68,13 +76,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.price_plot.data.model.FetchedProduct
 import com.example.price_plot.data.model.PlatformPrice
-import com.example.price_plot.ui.theme.CardBg
-import com.example.price_plot.ui.theme.ContentBg
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.GreenButton
-import com.example.price_plot.ui.theme.OrangeAccent
-import com.example.price_plot.ui.theme.TextDark
-import com.example.price_plot.ui.theme.TextMedium
 import com.example.price_plot.viewmodel.PriceViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -105,10 +106,11 @@ fun ProductFetchedScreen(
         snackbarHost   = { SnackbarHost(snackbarHost) },
         topBar = {
             TopAppBar(
+                modifier = Modifier.background(SunshineGradient),
                 title = {
                     Text(
                         text       = "Price Analysis",
-                        color      = Color.White,
+                        color      = DeepBlue,
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -117,11 +119,11 @@ fun ProductFetchedScreen(
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
-                            tint = Color.White
+                            tint = DeepBlue
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = DeepBlue)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent)
             )
         }
     ) { innerPadding ->
@@ -152,9 +154,9 @@ fun ProductFetchedScreen(
             // AI Score card
             item { AiScoreCard(p) }
 
-            // PricePlot loading banner — shown while background scraper is still running
+            // PriceLens loading banner — shown while background scraper is still running
             if (flashLoading) {
-                item { PricePlotLoadingBanner() }
+                item { PriceLensLoadingBanner() }
             }
 
             // Savings banner
@@ -175,7 +177,7 @@ fun ProductFetchedScreen(
                     Button(
                         onClick  = { priceViewModel.addToCart(p.productId) },
                         modifier = Modifier.weight(1f),
-                        colors   = ButtonDefaults.buttonColors(containerColor = OrangeAccent),
+                        colors   = ButtonDefaults.buttonColors(containerColor = DeepBlue),
                         shape    = RoundedCornerShape(10.dp)
                     ) {
                         Icon(Icons.Filled.ShoppingCart, null, Modifier.size(18.dp))
@@ -224,10 +226,10 @@ fun ProductFetchedScreen(
     }
 }
 
-// ── PricePlot Loading Banner ────────────────────────────────────────────────
+// ── PriceLens Loading Banner ────────────────────────────────────────────────
 
 @Composable
-private fun PricePlotLoadingBanner() {
+private fun PriceLensLoadingBanner() {
     val infiniteTransition = rememberInfiniteTransition(label = "ppPulse")
 
     val alpha by infiniteTransition.animateFloat(
@@ -293,7 +295,7 @@ private fun PricePlotLoadingBanner() {
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text       = "PricePlot scanning stores$dots",
+                    text       = "PriceLens is scanning stores$dots",
                     color      = Color.White.copy(alpha = alpha.coerceIn(0.7f, 1f)),
                     fontWeight = FontWeight.Bold,
                     fontSize   = 14.sp
@@ -425,7 +427,7 @@ private fun SavingsBanner(savings: Double, bestPlatform: String) {
             Spacer(Modifier.width(10.dp))
             Column {
                 Text(
-                    "Price Plot saved you ₹${"%.0f".format(savings)}",
+                    "PriceLens saved you ₹${"%.0f".format(savings)}",
                     color      = Color.White,
                     fontWeight = FontWeight.Bold,
                     fontSize   = 15.sp
@@ -566,7 +568,7 @@ private fun PlatformPriceRow(
 private fun RecommendationCard(recommendation: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors   = CardDefaults.cardColors(containerColor = Color(0xFFE3F2FD)),
+        colors   = CardDefaults.cardColors(containerColor = Color(0xFFFFE9A3)),
         shape    = RoundedCornerShape(12.dp)
     ) {
         Row(

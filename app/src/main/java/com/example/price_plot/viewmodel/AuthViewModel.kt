@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import androidx.work.WorkManager
+import kotlinx.coroutines.withTimeoutOrNull
+import java.io.IOException
 
 sealed class AuthState {
     object Idle    : AuthState()
@@ -26,12 +29,27 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _state = MutableStateFlow<AuthState>(AuthState.Idle)
     val state: StateFlow<AuthState> = _state
+    val signedOut = sessionManager.signedOut
 
     // Check if already logged in
     fun checkSession(onLoggedIn: () -> Unit, onNotLoggedIn: () -> Unit) {
         viewModelScope.launch {
             val token = sessionManager.authToken.first()
-            if (!token.isNullOrBlank()) onLoggedIn() else onNotLoggedIn()
+            if (token.isNullOrBlank()) {
+                onNotLoggedIn()
+                return@launch
+            }
+            // A different laptop has a separate user database. Only a definitive
+            // rejection should discard the saved session, never a USB timeout.
+            val rejected = try {
+                withTimeoutOrNull(4000) { api.getCart(token).code() == 401 } == true
+            } catch (_: IOException) {
+                false
+            }
+            if (rejected) {
+                sessionManager.clearSession()
+                onNotLoggedIn()
+            } else onLoggedIn()
         }
     }
 
@@ -80,6 +98,10 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
                     } else {
                         _state.value = AuthState.Error(body?.error ?: "Registration failed")
                     }
+                } else if (response.code() == 409) {
+                    _state.value = AuthState.Error(
+                        "Email or username already in use. Sign in if this is your account, or try a different email or username."
+                    )
                 } else {
                     _state.value = AuthState.Error("Server error (${response.code()})")
                 }
@@ -91,10 +113,16 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
 
     fun logout() {
         viewModelScope.launch {
-            val token = sessionManager.authToken.first() ?: return@launch
-            try { api.logout(token) } catch (_: Exception) {}
-            sessionManager.clearSession()
+            val token = sessionManager.clearSession()
             _state.value = AuthState.Idle
+            WorkManager.getInstance(getApplication<Application>()).cancelUniqueWork("price_check")
+            if (!token.isNullOrBlank()) {
+                try {
+                    withTimeoutOrNull(5000) { api.logout(token) }
+                } catch (_: IOException) {
+                    // The device is already signed out, even if the server is offline.
+                }
+            }
         }
     }
 

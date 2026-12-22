@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelChildren
 
 sealed class FetchState {
     object Idle    : FetchState()
@@ -69,16 +70,31 @@ class PriceViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearUpdateProfileState() { _updateProfileState.value = null }
 
+    fun clearAccountData() {
+        viewModelScope.coroutineContext.cancelChildren()
+        _lastFetchedProduct.value = null
+        _fetchState.value = FetchState.Idle
+        _flashLoading.value = false
+        _notifications.value = emptyList()
+        _wishlist.value = emptyList()
+        _wishlistLoading.value = false
+        _cart.value = emptyList()
+        _searchHistory.value = emptyList()
+        _actionResult.value = null
+        _updateProfileState.value = null
+    }
+
     fun updateProfile(username: String, email: String) {
         viewModelScope.launch {
             val token = sessionManager.authToken.first() ?: return@launch
             try {
-                val currentUserId = sessionManager.userId.first() ?: return@launch
                 val resp = api.updateProfile(token, UpdateProfileRequest(username, email))
                 if (resp.isSuccessful && resp.body()?.success == true) {
                     val body = resp.body()!!
-                    sessionManager.saveSession(token, currentUserId, body.username!!, body.email!!)
+                    sessionManager.updateProfile(token, body.username!!, body.email!!)
                     _updateProfileState.value = "success"
+                } else if (resp.code() == 409) {
+                    _updateProfileState.value = "Another account uses that username or email. Try a different one."
                 } else {
                     _updateProfileState.value = resp.body()?.error ?: "Update failed"
                 }
@@ -166,7 +182,12 @@ class PriceViewModel(application: Application) : AndroidViewModel(application) {
                         _fetchState.value = FetchState.Error(body?.error ?: "Failed to fetch product")
                     }
                 } else {
-                    _fetchState.value = FetchState.Error("Server error (${resp.code()})")
+                    val message = runCatching {
+                        org.json.JSONObject(resp.errorBody()?.string().orEmpty()).optString("error")
+                    }.getOrNull()
+                    _fetchState.value = FetchState.Error(
+                        message?.takeIf { it.isNotBlank() } ?: "Server error (${resp.code()})"
+                    )
                 }
             } catch (e: Exception) {
                 _fetchState.value = FetchState.Error("Network error: ${e.message}")

@@ -19,6 +19,13 @@ android {
     }
 
     buildTypes {
+        create("portable") {
+            initWith(getByName("release"))
+            // Keep local sideload updates compatible with the installed development app.
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            matchingFallbacks += "release"
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(

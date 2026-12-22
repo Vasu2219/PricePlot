@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,10 +25,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val SetBlue     = Color(0xFF1565C0)
-private val SetBg       = Color(0xFFF2F4F8)
+private val SetBlue     = DeepBlue
+private val SetBg       = ContentBg
 private val SetCard     = Color.White
-private val SetTextDark = Color(0xFF111827)
+private val SetTextDark = DeepBlue
 private val SetTextGray = Color(0xFF6B7280)
 private val SetDivider  = Color(0xFFF3F4F6)
 
@@ -45,20 +48,20 @@ fun SettingsScreen(onBack: () -> Unit) {
         // ── Header ────────────────────────────────────────────────────────────
         item {
             Row(
-                modifier = Modifier.fillMaxWidth().background(SetBlue)
-                    .padding(top = 36.dp, start = 16.dp, end = 16.dp, bottom = 14.dp),
+                modifier = Modifier.fillMaxWidth().priceLensHeader()
+                    .padding(top = 14.dp, start = 16.dp, end = 16.dp, bottom = 14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier.size(34.dp).clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.2f)).clickable { onBack() },
+                        .background(Color.White.copy(alpha = 0.36f)).clickable { onBack() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.Filled.ArrowBack, contentDescription = "Back",
-                        tint = Color.White, modifier = Modifier.size(18.dp))
+                        tint = DeepBlue, modifier = Modifier.size(18.dp))
                 }
                 Spacer(modifier = Modifier.width(12.dp))
-                Text("Settings", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text("Settings", color = DeepBlue, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             }
         }
 

@@ -1,5 +1,7 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.PriceLensColors
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -9,6 +11,18 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.price_plot.viewmodel.AuthViewModel
+import com.example.price_plot.viewmodel.PriceViewModel
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -18,8 +32,6 @@ import androidx.navigation.navArgument
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import com.example.price_plot.ui.theme.GreenButton
-import com.example.price_plot.ui.theme.OrangeAccent
 import com.example.price_plot.worker.NotificationHelper
 import com.example.price_plot.worker.PriceCheckWorker
 import java.util.concurrent.TimeUnit
@@ -27,9 +39,7 @@ import java.util.concurrent.TimeUnit
 // ── Route constants ───────────────────────────────────────────────────────────
 object Routes {
     const val SPLASH          = "splash"
-    const val ONBOARDING_1    = "onboarding1"
-    const val ONBOARDING_2    = "onboarding2"
-    const val ONBOARDING_3    = "onboarding3"
+    const val ONBOARDING      = "onboarding1"
     const val LOGIN           = "login"
     const val REGISTER        = "register"
     const val HOME            = "home"
@@ -46,7 +56,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(statusBarStyle = androidx.activity.SystemBarStyle.light(
+            android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT
+        ))
 
         // Create notification channel
         NotificationHelper.createChannel(this)
@@ -60,7 +72,9 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            PriceSenseApp(onLoggedIn = { schedulePriceCheckWorker() })
+            androidx.compose.material3.MaterialTheme(colorScheme = PriceLensColors) {
+                PriceLensApp(onLoggedIn = { schedulePriceCheckWorker() })
+            }
         }
     }
 
@@ -76,8 +90,26 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun PriceSenseApp(onLoggedIn: () -> Unit = {}) {
+fun PriceLensApp(onLoggedIn: () -> Unit = {}) {
+    val activity = LocalContext.current as ComponentActivity
+    val auth: AuthViewModel = viewModel(activity)
+    val prices: PriceViewModel = viewModel(activity)
+    val signedOut by auth.signedOut.collectAsState(initial = null)
+    if (signedOut == null) return
     val navController = rememberNavController()
+
+    LaunchedEffect(signedOut) {
+        if (signedOut == true) {
+            prices.clearAccountData()
+            AppState.cartItems.clear()
+            AppState.wishlistItems.clear()
+            if (navController.currentDestination?.route !in listOf(Routes.HOME, Routes.PRODUCT_FETCHED)) return@LaunchedEffect
+            navController.navigate(Routes.LOGIN) {
+                popUpTo(navController.graph.id) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
+    }
 
     fun goHome() {
         onLoggedIn()
@@ -90,66 +122,52 @@ fun PriceSenseApp(onLoggedIn: () -> Unit = {}) {
         navController  = navController,
         startDestination = Routes.SPLASH
     ) {
-        // ── Splash — checks session, skips to Home if already logged in ───────
         composable(Routes.SPLASH) {
-            SplashScreen(
-                onSplashComplete = {
-                    navController.navigate(Routes.ONBOARDING_1) {
-                        popUpTo(Routes.SPLASH) { inclusive = true }
-                    }
-                },
-                onAutoLogin = { goHome() }
-            )
+            SplashScreen {
+                navController.navigate(Routes.ONBOARDING) {
+                    popUpTo(Routes.SPLASH) { inclusive = true }
+                }
+            }
         }
 
-        // ── Onboarding ────────────────────────────────────────────────────────
-        composable(Routes.ONBOARDING_1) {
-            OnboardingScreen(
-                totalSteps  = 3, currentStep = 0,
-                emoji       = "🤖", title = "AI Price Prediction",
-                description = "Our AI predicts future prices so you buy at\nthe perfect moment and never overpay\nagain",
-                buttonColor = OrangeAccent,
-                onNext = { navController.navigate(Routes.ONBOARDING_2) },
-                onSkip = {
+        composable(Routes.ONBOARDING) {
+            val pager = rememberPagerState(pageCount = { 3 })
+            val scope = rememberCoroutineScope()
+            fun finishIntro() {
+                if (navController.currentDestination?.route != Routes.ONBOARDING) return
+                fun openLogin() {
+                    if (navController.currentDestination?.route != Routes.ONBOARDING) return
                     navController.navigate(Routes.LOGIN) {
-                        popUpTo(Routes.ONBOARDING_1) { inclusive = true }
+                        popUpTo(Routes.ONBOARDING) { inclusive = true }
                     }
                 }
-            )
-        }
-
-        composable(Routes.ONBOARDING_2) {
-            OnboardingScreen(
-                totalSteps  = 3, currentStep = 1,
-                emoji       = "📊", title = "Real-time Tracking",
-                description = "Track prices across 50+ stores and get\ninstant alerts when prices drop to your\ntarget",
-                buttonColor = GreenButton,
-                onNext = { navController.navigate(Routes.ONBOARDING_3) },
-                onSkip = {
-                    navController.navigate(Routes.LOGIN) {
-                        popUpTo(Routes.ONBOARDING_1) { inclusive = true }
-                    }
+                if (signedOut == true) openLogin()
+                else auth.checkSession(
+                    onLoggedIn = { if (navController.currentDestination?.route == Routes.ONBOARDING) goHome() },
+                    onNotLoggedIn = ::openLogin
+                )
+            }
+            BackHandler(enabled = pager.currentPage > 0) {
+                scope.launch { pager.animateScrollToPage((pager.currentPage - 1).coerceAtLeast(0)) }
+            }
+            HorizontalPager(state = pager) { page ->
+                val (emoji, title, description) = when (page) {
+                    0 -> Triple("🤖", "AI Price Prediction", "Explore price trends to decide when to buy.")
+                    1 -> Triple("📊", "Real-time Tracking", "Track prices across stores and get alerts when prices drop to your target.")
+                    else -> Triple("💰", "Save More Money", "Compare stores and follow price drops\nwith PriceLens.")
                 }
-            )
-        }
-
-        composable(Routes.ONBOARDING_3) {
-            OnboardingScreen(
-                totalSteps  = 3, currentStep = 2,
-                emoji       = "💰", title = "Save More Money",
-                description = "Average PriceSense user saves ₹8,500 per\nyear. Smart shopping starts here!",
-                buttonColor = OrangeAccent, buttonText = "Get Started 🚀",
-                onNext = {
-                    navController.navigate(Routes.LOGIN) {
-                        popUpTo(Routes.ONBOARDING_1) { inclusive = true }
-                    }
-                },
-                onSkip = {
-                    navController.navigate(Routes.LOGIN) {
-                        popUpTo(Routes.ONBOARDING_1) { inclusive = true }
-                    }
-                }
-            )
+                OnboardingScreen(
+                    totalSteps = pager.pageCount, currentStep = page,
+                    emoji = emoji, title = title, description = description,
+                    buttonColor = DeepBlue,
+                    buttonText = if (page == pager.pageCount - 1) "Get Started 🚀" else "Next",
+                    onNext = {
+                        if (page == pager.pageCount - 1) finishIntro()
+                        else scope.launch { pager.animateScrollToPage(page + 1) }
+                    },
+                    onSkip = ::finishIntro
+                )
+            }
         }
 
         // ── Login ─────────────────────────────────────────────────────────────
@@ -157,7 +175,7 @@ fun PriceSenseApp(onLoggedIn: () -> Unit = {}) {
             LoginScreen(
                 onLoginSuccess = { goHome() },
                 onRegisterClick = { navController.navigate(Routes.REGISTER) },
-                onBack = { navController.popBackStack() }
+                onBack = { if (navController.previousBackStackEntry == null) activity.finish() else navController.popBackStack() }
             )
         }
 
@@ -171,12 +189,9 @@ fun PriceSenseApp(onLoggedIn: () -> Unit = {}) {
 
         // ── Home ──────────────────────────────────────────────────────────────
         composable(Routes.HOME) {
+            if (signedOut == true) return@composable
             HomeScreen(
-                onLogout = {
-                    navController.navigate(Routes.LOGIN) {
-                        popUpTo(0) { inclusive = true }
-                    }
-                },
+                onLogout = auth::logout,
                 onNavigateToFetched = { productId ->
                     navController.navigate(Routes.productFetched(productId))
                 }
@@ -188,6 +203,7 @@ fun PriceSenseApp(onLoggedIn: () -> Unit = {}) {
             route = Routes.PRODUCT_FETCHED,
             arguments = listOf(navArgument("productId") { type = NavType.IntType })
         ) { backStackEntry ->
+            if (signedOut == true) return@composable
             val productId = backStackEntry.arguments?.getInt("productId") ?: 0
             ProductFetchedScreen(
                 productId = productId,

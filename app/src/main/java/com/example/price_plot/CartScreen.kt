@@ -1,5 +1,10 @@
-﻿package com.example.price_plot
+package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.GreenButton
+import com.example.price_plot.ui.theme.OrangeAccent
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,18 +36,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.price_plot.data.model.CartItemApi
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.GreenButton
-import com.example.price_plot.ui.theme.OrangeAccent
 import com.example.price_plot.viewmodel.PriceViewModel
 
-private val CartBg       = Color(0xFFF2F4F8)
+private val CartBg       = ContentBg
 private val CartWhite    = Color(0xFFFFFFFF)
-private val CartTextDark = Color(0xFF111827)
+private val CartTextDark = DeepBlue
 private val CartTextGray = Color(0xFF6B7280)
 private val CartGreen    = Color(0xFF10B981)
 private val CartRed      = Color(0xFFEF4444)
-private val CartAiBlue   = Color(0xFF1565C0)
+private val CartAiBlue   = DeepBlue
 
 @Composable
 fun CartScreen(
@@ -75,28 +77,28 @@ fun CartScreen(
             .fillMaxSize()
             .background(CartBg)
     ) {
-        // Blue header
+        // Header
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DeepBlue)
+                .priceLensHeader()
                 .padding(horizontal = 20.dp)
-                .padding(top = 36.dp, bottom = 18.dp),
+                .padding(top = 14.dp, bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                "My Cart", color = Color.White, fontSize = 20.sp,
+                "My Cart", color = DeepBlue, fontSize = 20.sp,
                 fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f)
             )
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White.copy(alpha = 0.20f))
+                    .background(Color.White.copy(alpha = 0.36f))
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 Text(
                     "${cartItems.size} Item${if (cartItems.size == 1) "" else "s"}",
-                    color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium
+                    color = DeepBlue, fontSize = 12.sp, fontWeight = FontWeight.Medium
                 )
             }
         }
@@ -307,24 +309,24 @@ fun CartItemDetailView(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DeepBlue)
+                .priceLensHeader()
                 .padding(horizontal = 16.dp)
-                .padding(top = 36.dp, bottom = 18.dp),
+                .padding(top = 14.dp, bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.20f))
+                    .background(Color.White.copy(alpha = 0.36f))
                     .clickable { onBack() },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.Filled.ArrowBack, contentDescription = "Back",
-                    tint = Color.White, modifier = Modifier.size(20.dp))
+                    tint = DeepBlue, modifier = Modifier.size(20.dp))
             }
             Spacer(modifier = Modifier.width(12.dp))
-            Text("Product Details", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text("Product Details", color = DeepBlue, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
 
         LazyColumn(

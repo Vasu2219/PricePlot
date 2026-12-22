@@ -1,5 +1,8 @@
 package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,11 +29,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val HelpBlue     = Color(0xFF1565C0)
-private val HelpDarkBlue = Color(0xFF0D47A1)
-private val HelpBg       = Color(0xFFF2F4F8)
+private val HelpBlue     = DeepBlue
+private val HelpDarkBlue = DeepBlue
+private val HelpBg       = ContentBg
 private val HelpCard     = Color.White
-private val HelpTextDark = Color(0xFF111827)
+private val HelpTextDark = DeepBlue
 private val HelpTextGray = Color(0xFF6B7280)
 private val HelpGreen    = Color(0xFF10B981)
 
@@ -39,7 +42,7 @@ private data class FaqItem(val question: String, val answer: String)
 
 private val quickActions = listOf(
     QuickAction(Icons.Outlined.NotificationsNone, "Price Alert",    Color(0xFFF59E0B), Color(0xFFFFFBEB)),
-    QuickAction(Icons.Outlined.CompareArrows,     "Compare Prices", Color(0xFF2563EB), Color(0xFFEFF6FF)),
+    QuickAction(Icons.Outlined.CompareArrows,     "Compare Prices", Color(0xFF2563EB), Color(0xFFFFF3C9)),
     QuickAction(Icons.Outlined.FavoriteBorder,    "Wishlist Help",  Color(0xFF16A34A), Color(0xFFECFDF5)),
     QuickAction(Icons.Outlined.CreditCard,        "Account Issues", Color(0xFF9333EA), Color(0xFFF5F3FF)),
 )
@@ -50,7 +53,7 @@ private val faqs = listOf(
     FaqItem("How do I set a price alert?",
         "Open any product, tap the bell icon, and set your target price. We'll notify you instantly when the price reaches your desired level."),
     FaqItem("Can I track prices from multiple websites?",
-        "Yes! PricePlot tracks prices across Amazon, Flipkart, Meesho, Croma, Reliance Digital, and 50+ more — all in one place."),
+        "Yes. PriceLens compares matching listings from Amazon, Flipkart and other stores. The stores shown depend on the product and availability."),
     FaqItem("How do I remove an item from my wishlist?",
         "Open the Wishlist tab, long-press the item card, and select 'Remove'. You can also manage price alerts for each wishlist item individually."),
     FaqItem("Is my account information secure?",
@@ -70,20 +73,20 @@ fun HelpSupportScreen(onBack: () -> Unit) {
         // ── Header ────────────────────────────────────────────────────────────
         item {
             Column(
-                modifier = Modifier.fillMaxWidth().background(HelpBlue)
-                    .padding(top = 36.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
+                modifier = Modifier.fillMaxWidth().priceLensHeader()
+                    .padding(top = 14.dp, start = 16.dp, end = 16.dp, bottom = 16.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier.size(34.dp).clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.2f)).clickable { onBack() },
+                            .background(Color.White.copy(alpha = 0.36f)).clickable { onBack() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(Icons.Filled.ArrowBack, contentDescription = "Back",
-                            tint = Color.White, modifier = Modifier.size(18.dp))
+                            tint = DeepBlue, modifier = Modifier.size(18.dp))
                     }
                     Spacer(modifier = Modifier.width(12.dp))
-                    Text("Help & Support", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("Help & Support", color = DeepBlue, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -207,7 +210,7 @@ fun HelpSupportScreen(onBack: () -> Unit) {
                     icon = Icons.Outlined.Email,
                     iconColor = Color(0xFF9333EA),
                     title = "Email Us",
-                    subtitle = "support@pricesense"
+                    subtitle = "PriceLens support"
                 )
             }
         }

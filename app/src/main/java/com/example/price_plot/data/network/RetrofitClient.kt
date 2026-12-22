@@ -8,17 +8,12 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
 
-    /**
-     * Base URL pointing to your XAMPP htdocs/price_plot/ folder.
-     *
-     * USE:
-     *  - Emulator  → http://10.0.2.2/price_plot/
-     *  - Real phone on same Wi-Fi → http://192.168.1.65/price_plot/
-     */
-    const val BASE_URL = "http://192.168.1.65/price_plot/"
+    // Forward the device's port to the PHP server with adb reverse tcp:8000 tcp:8000.
+    const val BASE_URL = "http://localhost:8000/"
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
-        level = HttpLoggingInterceptor.Level.BODY
+        // Keep credentials and session tokens out of logcat.
+        level = HttpLoggingInterceptor.Level.BASIC
     }
 
     private val okHttpClient: OkHttpClient = OkHttpClient.Builder()

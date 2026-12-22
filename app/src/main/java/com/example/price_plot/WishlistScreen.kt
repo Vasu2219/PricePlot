@@ -1,5 +1,9 @@
-﻿package com.example.price_plot
+package com.example.price_plot
 
+import com.example.price_plot.ui.theme.priceLensHeader
+import com.example.price_plot.ui.theme.ContentBg
+import com.example.price_plot.ui.theme.DeepBlue
+import com.example.price_plot.ui.theme.OrangeAccent
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,15 +33,13 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.price_plot.data.model.WishlistItemApi
-import com.example.price_plot.ui.theme.DeepBlue
-import com.example.price_plot.ui.theme.OrangeAccent
 import com.example.price_plot.viewmodel.PriceViewModel
 
-private val WlBg       = Color(0xFFF2F4F8)
+private val WlBg       = ContentBg
 private val WlCard     = Color(0xFFFFFFFF)
-private val WlTextDark = Color(0xFF111827)
+private val WlTextDark = DeepBlue
 private val WlTextGray = Color(0xFF6B7280)
-private val WlBlue     = Color(0xFF1565C0)
+private val WlBlue     = DeepBlue
 private val WlGreen    = Color(0xFF10B981)
 private val WlRed      = Color(0xFFEF4444)
 
@@ -57,18 +59,18 @@ fun WishlistScreen(
             .fillMaxSize()
             .background(WlBg)
     ) {
-        // â”€â”€ Blue header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(DeepBlue)
+                .priceLensHeader()
                 .padding(horizontal = 20.dp)
-                .padding(top = 36.dp, bottom = 18.dp)
+                .padding(top = 14.dp, bottom = 18.dp)
         ) {
-            Text("My Wishlist", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text("My Wishlist", color = DeepBlue, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text(
                 "${wishlistItems.size} saved item${if (wishlistItems.size == 1) "" else "s"}",
-                color = Color.White.copy(alpha = 0.72f), fontSize = 13.sp
+                color = DeepBlue.copy(alpha = 0.8f), fontSize = 13.sp
             )
         }
 
@@ -219,7 +221,7 @@ private fun WishlistItemCard(
                         .fillMaxWidth()
                         .height(34.dp)
                         .clip(RoundedCornerShape(17.dp))
-                        .background(OrangeAccent)
+                        .background(DeepBlue)
                         .clickable { onAddCart() },
                     contentAlignment = Alignment.Center
                 ) {
